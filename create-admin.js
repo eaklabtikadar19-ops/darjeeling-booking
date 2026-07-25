@@ -2,7 +2,8 @@ async function createAdmin() {
   try {
     console.log('Attempting to create admin user...');
     
-    const response = await fetch('http://localhost:5000/api/auth/register-admin', {
+    const API_URL = process.env.API_URL || 'https://darjeeling-bookingdemo.vercel.app';
+    const response = await fetch(`${API_URL}/api/auth/register-admin`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
